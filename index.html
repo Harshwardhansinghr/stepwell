@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SemDesk: your semester in one place</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside>
+  <h1>SemDesk</h1>
+  <nav>
+    <a href="#home">Overview</a><a href="#tasks">Tasks</a><a href="#attendance">Attendance</a><a href="#sgpa">SGPA</a><a href="#focus">Focus timer</a>
+  </nav>
+  <button id="theme">Switch theme</button>
+</aside>
+<main>
+  <section id="home">
+    <h2 id="hello">Your semester today</h2>
+    <div class="stats">
+      <p><b id="sTasks"></b>tasks pending</p><p><b id="sLow"></b>subjects low on attendance</p>
+      <p><b id="sSgpa"></b>expected SGPA</p><p><b id="sFocus"></b>focus sessions today</p>
+    </div>
+    <h3>Due next</h3><ul id="next"></ul>
+  </section>
+  <section id="tasks">
+    <h2>Tasks</h2>
+    <form id="taskForm">
+      <input name="title" placeholder="Assignment or task" required>
+      <input name="due" type="date" aria-label="Due date" required>
+      <button>Add task</button>
+    </form>
+    <ul id="taskList"></ul>
+  </section>
+  <section id="attendance">
+    <h2>Attendance</h2>
+    <label>Required % <input id="target" type="number" min="1" max="99"></label>
+    <form id="subForm"><input name="name" placeholder="Subject name" required><button>Add subject</button></form>
+    <ul id="subList"></ul>
+  </section>
+  <section id="sgpa">
+    <h2>SGPA calculator</h2>
+    <p>Add each course with its credits and the grade point you expect (0 to 10).</p>
+    <form id="gradeForm">
+      <input name="name" placeholder="Course" required>
+      <input name="credits" type="number" min="0.5" step="0.5" placeholder="Credits" required>
+      <input name="point" type="number" min="0" max="10" placeholder="Grade point" required>
+      <button>Add course</button>
+    </form>
+    <ul id="gradeList"></ul>
+  </section>
+  <section id="focus">
+    <h2>Focus timer</h2>
+    <label>Minutes <input id="mins" type="number" min="1" max="180" value="25"></label>
+    <div id="clock">25:00</div>
+    <button id="start">Start</button> <button id="reset">Reset</button>
+  </section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
